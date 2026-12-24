@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* Theme Variables */
+  :root[data-theme="dark"] {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2b2b2b;
+    --bg-tertiary: #3e3e3e;
+    --bg-hover: #4e4e4e;
+    --border-color: #3e3e3e;
+    --text-primary: #e5e5e5;
+    --text-secondary: #a0a0a0;
+    --text-tertiary: #6b6b6b;
+  }
+
+  :root[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f7f8;
+    --bg-tertiary: #ececf1;
+    --bg-hover: #e3e3e8;
+    --border-color: #d9d9e3;
+    --text-primary: #2d2d2d;
+    --text-secondary: #6e6e80;
+    --text-tertiary: #8e8ea0;
+  }
+
+  /* Premium Custom Scrollbar */
+  * {
+    scrollbar-width: thin;
+  }
+
+  [data-theme="dark"] * {
+    scrollbar-color: #4a4a4a #1e1e1e;
+  }
+
+  [data-theme="light"] * {
+    scrollbar-color: #c0c0c0 #f0f0f0;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  [data-theme="dark"] *::-webkit-scrollbar-track {
+    background: #1e1e1e;
+  }
+
+  [data-theme="light"] *::-webkit-scrollbar-track {
+    background: #f0f0f0;
+  }
+
+  [data-theme="dark"] *::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 4px;
+    border: 2px solid #1e1e1e;
+  }
+
+  [data-theme="light"] *::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 4px;
+    border: 2px solid #f0f0f0;
+  }
+
+  [data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+  }
+
+  [data-theme="light"] *::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+  }
+
+  /* Custom Scrollbar Utility - ChatGPT Style */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    /* Slightly wider for the border trick */
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #565656;
+    /* Subtle dark grey */
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    /* This creates the "chic" floating effect */
+    border-radius: 10px;
+  }
+
+  [data-theme="light"] .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    /* Subtle light grey */
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #7a7a7a;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+
+  [data-theme="light"] .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Premium text rendering */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth transitions */
+button,
+a,
+input {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Syntax Highlighting (highlight.js — GitHub Dark style) ────────── */
+.hljs {
+  color: #c9d1d9;
+  background: transparent;
+}
+.hljs-meta,
+.hljs-comment {
+  color: #8b949e;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-deletion {
+  color: #ff7b72;
+}
+.hljs-string,
+.hljs-addition,
+.hljs-attr,
+.hljs-template-variable,
+.hljs-quote {
+  color: #a5d6ff;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-tag,
+.hljs-tag {
+  color: #79c0ff;
+}
+.hljs-title,
+.hljs-name,
+.hljs-type,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-built_in,
+.hljs-meta .hljs-string {
+  color: #d2a8ff;
+}
+.hljs-function,
+.hljs-params {
+  color: #ffa657;
+}
+.hljs-regexp,
+.hljs-symbol {
+  color: #7ee787;
+}
+.hljs-bullet,
+.hljs-section,
+.hljs-emphasis {
+  color: #79c0ff;
+}
+.hljs-strong {
+  color: #c9d1d9;
+  font-weight: bold;
+}
+.hljs-link {
+  color: #a5d6ff;
+  text-decoration: underline;
+}
+
+/* Light theme overrides for syntax highlighting */
+[data-theme="light"] .hljs {
+  color: #24292f;
+}
+[data-theme="light"] .hljs-comment,
+[data-theme="light"] .hljs-meta {
+  color: #6e7781;
+}
+[data-theme="light"] .hljs-keyword,
+[data-theme="light"] .hljs-deletion {
+  color: #cf222e;
+}
+[data-theme="light"] .hljs-string,
+[data-theme="light"] .hljs-addition,
+[data-theme="light"] .hljs-attr {
+  color: #0a3069;
+}
+[data-theme="light"] .hljs-number,
+[data-theme="light"] .hljs-literal {
+  color: #0550ae;
+}
+[data-theme="light"] .hljs-title,
+[data-theme="light"] .hljs-name,
+[data-theme="light"] .hljs-type,
+[data-theme="light"] .hljs-built_in {
+  color: #8250df;
+}
+[data-theme="light"] .hljs-function {
+  color: #953800;
+}
+[data-theme="light"] .hljs-regexp,
+[data-theme="light"] .hljs-symbol {
+  color: #116329;
+}
+[data-theme="light"] .hljs-variable {
+  color: #0550ae;
+}
